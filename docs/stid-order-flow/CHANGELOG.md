@@ -4,8 +4,7 @@ Format : une entrée par livrable. Les versions suivent les phases du cahier.
 
 ## [Non publié]
 
-- Phase 0 : fichiers PDF et Excel de référence à fournir (voir `EXCEL_MAPPING.md`).
-- Phase 0 : décision D1 sur l'architecture (voir `ARCHITECTURE.md`).
+- Phase 0 : validée par le propriétaire (9 décembre 2026). Points ouverts reportés en phase 1 : E1, E4, E5, E6 à fournir ; commandes 34997 et 41712 à saisir ; rendu Next.js sur OVH à trancher (voir `ARCHITECTURE.md`, `ADR-STID-001-architecture.md`).
 
 ## [0.0.2] — 2026-12-09 — Analyse des fichiers de référence reçus
 
