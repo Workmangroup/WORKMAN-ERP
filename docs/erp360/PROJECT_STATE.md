@@ -52,6 +52,9 @@ Ces points bloquent les paramètres concernés, pas l'audit.
 | OPEN-04 | Flux intersociétés et devise fonctionnelle de chaque société | Documents réciproques (V2) |
 | OPEN-05 | ~~Accord sur la réconciliation du registre des migrations 0028–0031~~ | **Clos** : accord du propriétaire, réconciliation effectuée (§6) |
 | OPEN-06 | Jeu de données anonymisé pour la référence de non-régression (AUD-004) | Preuves avant/après |
+| OPEN-07 | Cahier STID ORDER FLOW AI v1.0 (9 déc. 2026) : pile imposée Laravel + Vue.js + MySQL, contre Next.js + PostgreSQL/Supabase (ADR-001). Rattachement au projet (module de l'ERP ou projet séparé) à décider. Documents : `docs/stid-order-flow/`, décision D1 | Phases 1 à 13 du cahier |
+| OPEN-08 | Les 3 PDF (CLINOTEST 34997, ÉCHOPPE 41712, KM CONCEPT A2600865) et les 6 Excel du cahier §2 ne sont pas fournis. Aucune correspondance cellule par cellule n'est établie | Phase 0 du cahier, mapping M12, tests de référence |
+| OPEN-09 | Hébergement OVH mutualisé : MySQL non modifiable ; PostgreSQL non trouvé dans la documentation consultée. Vérification de l'offre réelle requise | Choix d'hébergement de la base (ARC-J) |
 
 ## 4. Plan de lots
 
