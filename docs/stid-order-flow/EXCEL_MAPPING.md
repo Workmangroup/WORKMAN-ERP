@@ -2,7 +2,7 @@
 
 **Statut : PARTIEL.** Mise à jour : 9 décembre 2026.
 
-**Reçus : 3 PDF et 2 Excel sur 9.** Non reçus : E1, E4, E5, E6. L'analyse cellule par cellule des fichiers reçus est dans `REFERENCE_FILES_ANALYSIS.md`. Les correspondances restent incomplètes : les commandes 41712 (P2) et 34997 (P1) n'apparaissent pas dans les Excel reçus.
+**Reçus : 3 PDF et 2 Excel.** E1, E4, E5 et E6 ne sont pas des fichiers : ce sont des noms cités dans le cahier, sans fichier réel (confirmé par le propriétaire). Le périmètre des Excel de référence est donc 2 fichiers sur 2 existants. L'analyse cellule par cellule des fichiers reçus est dans `REFERENCE_FILES_ANALYSIS.md`. Les correspondances restent incomplètes : les commandes 41712 (P2) et 34997 (P1) n'apparaissent pas dans les Excel reçus.
 
 Les fichiers originaux ne doivent pas être modifiés. Cette règle s'applique à la collecte.
 
@@ -10,12 +10,12 @@ Les fichiers originaux ne doivent pas être modifiés. Cette règle s'applique �
 
 | # | Nom du fichier (cahier) | Usage cible (cahier) | Statut |
 |---|---|---|---|
-| E1 | ETATS DES COMMANDES 2026 | État global multiclients | **Non reçu** |
+| E1 | ETATS DES COMMANDES 2026 | État global multiclients | **Fichier inexistant** : nom cité dans le cahier seulement (confirmé par le propriétaire) |
 | E2 | CLINOTESTONGOINIG ORDRES 2026 | Suivi client | **Reçu et analysé.** Nom à confirmer (R-14) |
 | E3 | COMMANDE ECHOPPE 27-11-2026 | Document opérationnel, PV de coupe | **Reçu et analysé** |
-| E4 | OF A2600470 LES PANTALON STRECH AVEC TISSU KLOPMAN | Document interne (OF) | **Non reçu** |
-| E5 | ORDRE 34899 | Commande interne | **Non reçu**. Voir A-08 |
-| E6 | PLANNING PRODUCTION KMCONCEPT | Planning spécifique | **Non reçu** |
+| E4 | OF A2600470 LES PANTALON STRECH AVEC TISSU KLOPMAN | Document interne (OF) | **Fichier inexistant** : nom cité dans le cahier seulement (confirmé par le propriétaire) |
+| E5 | ORDRE 34899 | Commande interne | **Fichier inexistant** : nom cité dans le cahier seulement (confirmé par le propriétaire). Le numéro 34899 apparaît dans E2 (lignes 34 à 37) |
+| E6 | PLANNING PRODUCTION KMCONCEPT | Planning spécifique | **Fichier inexistant** : nom cité dans le cahier seulement (confirmé par le propriétaire) |
 
 | # | Document PDF (cahier §2 et §12) | Contenu attendu selon le cahier | Statut |
 |---|---|---|---|
