@@ -55,8 +55,10 @@ class AuthTest extends TestCase
             ->assertStatus(429);
     }
 
-    public function test_protected_routes_refuse_without_token(): void
+    public function test_protected_routes_refuse_without_token_even_without_accept_header(): void
     {
+        $this->get('/api/auth/me')->assertUnauthorized();
+
         $this->getJson('/api/auth/me')->assertUnauthorized();
         $this->postJson('/api/auth/logout')->assertUnauthorized();
     }
