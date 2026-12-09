@@ -54,7 +54,7 @@ Objectif : faire tourner la plateforme sur l'hébergement web mutualisé OVH. Co
 
 | Composant | Exigence du dépôt | Ce que l'hébergement mutualisé permet (selon extraits) | Verdict |
 |---|---|---|---|
-| API Laravel 12 | PHP ≥ 8.2 (`api/composer.json`) | Plusieurs versions de PHP sélectionnables. Liste exacte non lue | **À confirmer** : une version ≥ 8.2 doit être disponible |
+| API Laravel 12 | PHP ≥ 8.2 (`api/composer.json`) | **PHP 8.4 disponible sur l'offre (confirmé par le propriétaire, 9 décembre 2026)** | **Compatible** (8.4 ≥ 8.2). Vérifier les extensions requises (`pdo_pgsql`, `zip`, etc.) |
 | Frontend Next.js 15 | Serveur Node.js pour le rendu serveur (server actions) | Pas de Node.js en production sur mutualisé (cahier §10 l'interdit aussi) | **Incompatible** en l'état. Option : export statique (SPA) servi par OVH, avec toute la logique côté API |
 | PostgreSQL + RLS (Supabase) | Base hébergée, auth Supabase | Pas de PostgreSQL inclus dans l'hébergement mutualisé. Un service de base OVH séparé existe (« Web Cloud Databases », lié aux hébergements web) : **types et versions non confirmés** | **Incompatible** avec l'hébergement seul. Option : base externe |
 | Authentification Supabase | Jetons émis par Supabase | Dépend du fournisseur Supabase, pas de l'hébergement | **Hors OVH** dans tous les scénarios sauf réécriture |
