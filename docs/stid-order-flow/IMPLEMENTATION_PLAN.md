@@ -8,7 +8,7 @@ Date : 9 décembre 2026. Plan de phases alignées sur le cahier §11 et sur les 
 
 | Phase | Objet (cahier §11) | Statut |
 |---|---|---|
-| 0 | Audit de l'existant et mapping | **En cours — incomplète** (fichiers PDF et Excel manquants) |
+| 0 | Audit de l'existant et mapping | **NO GO** (décision du propriétaire, 9 décembre 2026). Motifs : 4 Excel sur 6 non fournis (E1, E4, E5, E6) ; sens du flux KM CONCEPT à trancher (R-01) ; commandes 34997 et 41712 absentes des Excel reçus ; décision D1 non prise. La phase 1 ne démarre pas |
 | 1 | Socle technique et authentification | En attente de D1. Une grande partie existe déjà |
 | 2 | Multi-sociétés et multiclients | En attente du lot L1 (OPEN-01, OPEN-02) |
 | 3 | Réception documentaire | Non commencée |
