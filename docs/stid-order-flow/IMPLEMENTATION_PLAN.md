@@ -9,7 +9,7 @@ Date : 9 décembre 2026. Plan de phases alignées sur le cahier §11 et sur les 
 | Phase | Objet (cahier §11) | Statut |
 |---|---|---|
 | 0 | Audit de l'existant et mapping | **Validée par le propriétaire** (9 décembre 2026), après un NO GO antérieur. Livrables : `AUDIT_EXISTANT.md`, `ARCHITECTURE.md`, `ADR-STID-001-architecture.md`, `DATA_MODEL.md`, `BUSINESS_RULES.md`, `EXCEL_MAPPING.md`, `SECURITY.md`, `IMPLEMENTATION_PLAN.md`, `TEST_PLAN.md`. Points ouverts transmis en phase 1 : E1, E4, E5, E6 non fournis (noms seulement) ; commandes 34997 et 41712 non saisies dans les Excel ; OPEN-07 à OPEN-09 (`docs/erp360/PROJECT_STATE.md`) ; rendu Next.js sur OVH mutualisé à trancher ; mapping cellule à cellule non établi pour les 4 fichiers manquants. La phase 1 démarre seulement sur ordre explicite |
-| 1 | Socle technique et authentification | En attente de D1. Une grande partie existe déjà |
+| 1 | Socle technique et authentification | **En cours.** D1 tranchée. Fait : squelette Laravel 12 dans `stid-order-flow/api/`, route `/api/health` (API seule), configuration MySQL dans `.env.example`, 3 tests réussis (PHP 8.3 local). Non fait : rôle MySQL minimal, sauvegarde et restauration MIG-01 (pas de MySQL disponible ici), choix du fournisseur d'authentification et MFA (D-S1), PHP 8.4 non vérifié localement |
 | 2 | Multi-sociétés et multiclients | En attente du lot L1 (OPEN-01, OPEN-02) |
 | 3 | Réception documentaire | Non commencée |
 | 4 | Extraction IA et OCR | Non commencée. Bloquée par D-S3 et les PDF |
