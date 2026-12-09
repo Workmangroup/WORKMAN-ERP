@@ -16,7 +16,19 @@
 | **B — Application séparée Laravel + Vue + MySQL** | Conforme au cahier mot pour mot | Hébergement mutualisé OVH natif (MySQL) | Second annuaire, second moteur de droits, double saisie des clients et articles. Contraire au but du projet. ADR-001 à réviser |
 | **C — Hybride** | ERP unique (option A), et moteur d'extraction derrière une interface | Choix du moteur OCR et IA indépendant. Isole les données envoyées aux fournisseurs | Un service supplémentaire à héberger |
 
-**Décision D1 : option A retenue par le propriétaire (9 décembre 2026).** Le moteur d'extraction reste derrière une interface interchangeable (une partie de C). La justification écrite exigée par la matrice (`ARC-B`) reste à rédiger.
+**Décision D1 — révisée (9 décembre 2026).** Le propriétaire a d'abord retenu l'option A, puis, après la confirmation que l'offre OVH inclut MySQL uniquement, il a choisi **S3 dans sa lecture (a) : STID ORDER FLOW AI en application séparée, Laravel 12 + Vue.js + MySQL, hébergée sur OVH mutualisé.** L'ERP WORKMAN 360 existant (Next.js, Supabase, PostgreSQL, RLS, ADR-001) n'est pas modifié.
+
+**Conséquences à acter par écrit avant la phase 1 :**
+
+- Nouvelle décision d'architecture (ADR) pour l'application STID. ADR-001 n'est pas remplacé, car il concerne WORKMAN ERP 360.
+- Double saisie des clients, articles et tailles entre l'ERP et l'application STID. Le principe du cahier « une commande, une source de données » n'est pas tenu. L'intégration entre les deux est à définir plus tard (API, phase 10 ou suivante).
+- Deux moteurs de droits distincts (RLS côté ERP, règles côté application STID). Les règles de séparation des tâches et des prix devront être implémentées deux fois.
+- Emplacement du code : nouveau dépôt ou dossier séparé, à décider. Ce dépôt n'est pas le bon endroit pour une application Laravel + Vue autonome.
+- Hébergement : OVH mutualisé, PHP 8.4, MySQL inclus. Connexions sortantes et extensions à confirmer.
+
+Le moteur d'extraction reste derrière une interface interchangeable.
+
+*Ancienne décision (option A, PostgreSQL/Supabase) : remplacée.*
 
 **Conséquences à traiter avant la phase 1 :**
 
