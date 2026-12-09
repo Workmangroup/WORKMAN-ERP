@@ -1,8 +1,8 @@
 # EXCEL_MAPPING — STID ORDER FLOW AI
 
-**Statut : BLOQUÉ.** Date : 9 décembre 2026.
+**Statut : PARTIEL.** Mise à jour : 9 décembre 2026.
 
-**Les 6 fichiers Excel et les 3 PDF n'ont pas été reçus.** Ce document ne contient donc **aucune** feuille, cellule, formule, fusion ni correspondance vérifiée. Il liste ce qui est attendu, la grille d'inventaire à remplir pour chaque fichier, et les exigences de conception du module M12.
+**Reçus : 3 PDF et 2 Excel sur 9.** Non reçus : E1, E4, E5, E6. L'analyse cellule par cellule des fichiers reçus est dans `REFERENCE_FILES_ANALYSIS.md`. Les correspondances restent incomplètes : les commandes 41712 (P2) et 34997 (P1) n'apparaissent pas dans les Excel reçus.
 
 Les fichiers originaux ne doivent pas être modifiés. Cette règle s'applique à la collecte.
 
@@ -11,19 +11,19 @@ Les fichiers originaux ne doivent pas être modifiés. Cette règle s'applique �
 | # | Nom du fichier (cahier) | Usage cible (cahier) | Statut |
 |---|---|---|---|
 | E1 | ETATS DES COMMANDES 2026 | État global multiclients | **Non reçu** |
-| E2 | CLINOTESTONGOINIG ORDRES 2026 | Suivi client | **Non reçu**. Nom à confirmer (A-07) |
-| E3 | COMMANDE ECHOPPE 27-11-2026 | Document opérationnel, PV de coupe | **Non reçu** |
+| E2 | CLINOTESTONGOINIG ORDRES 2026 | Suivi client | **Reçu et analysé.** Nom à confirmer (R-14) |
+| E3 | COMMANDE ECHOPPE 27-11-2026 | Document opérationnel, PV de coupe | **Reçu et analysé** |
 | E4 | OF A2600470 LES PANTALON STRECH AVEC TISSU KLOPMAN | Document interne (OF) | **Non reçu** |
 | E5 | ORDRE 34899 | Commande interne | **Non reçu**. Voir A-08 |
 | E6 | PLANNING PRODUCTION KMCONCEPT | Planning spécifique | **Non reçu** |
 
 | # | Document PDF (cahier §2 et §12) | Contenu attendu selon le cahier | Statut |
 |---|---|---|---|
-| P1 | CLINOTEST 34997 | 650 pièces, 3 groupes de longueurs, PDF scanné allemand | **Non reçu** |
-| P2 | ÉCHOPPE 41712 | 160 pièces, 1 803,20 EUR HT, 8 tailles | **Non reçu** |
-| P3 | KM CONCEPT A2600865 | 100 pièces, 675 EUR HT, bi-tailles | **Non reçu** |
+| P1 | CLINOTEST 34997 | 650 pièces, 3 groupes de longueurs, PDF scanné allemand | **Reçu et vérifié** : 650 (310 + 190 + 150), GG 60 / 61 / 62 |
+| P2 | ÉCHOPPE 41712 | 160 pièces, 1 803,20 EUR HT, 8 tailles | **Reçu et vérifié** : 160, 1 803,20 €, 8 colonnes de taille |
+| P3 | KM CONCEPT A2600865 | 100 pièces, 675 EUR HT, bi-tailles | **Reçu et vérifié** : 100, 675,00 €. **Commande d'achat, pas client** (R-01) |
 
-Les valeurs de P1 à P3 sont celles du cahier. Elles ne sont **pas vérifiées** sur les documents.
+Les valeurs du cahier sont **vérifiées** sur les documents reçus. Les commandes des PDF ne figurent pas dans les Excel reçus (R-03, R-04).
 
 ## 2. Grille d'inventaire à remplir pour chaque fichier
 

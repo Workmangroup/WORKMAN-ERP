@@ -7,6 +7,28 @@ Format : une entrée par livrable. Les versions suivent les phases du cahier.
 - Phase 0 : fichiers PDF et Excel de référence à fournir (voir `EXCEL_MAPPING.md`).
 - Phase 0 : décision D1 sur l'architecture (voir `ARCHITECTURE.md`).
 
+## [0.0.2] — 2026-12-09 — Analyse des fichiers de référence reçus
+
+### Ajouté
+
+- `REFERENCE_FILES_ANALYSIS.md` : analyse en lecture seule de 3 PDF (dont 1 scanné) et 2 Excel, avec références de cellules, recalculs, et 15 points à trancher (R-01 à R-15).
+
+### Modifié
+
+- `EXCEL_MAPPING.md` : statut passé de « bloqué » à « partiel ». Inventaire mis à jour (P1 à P3, E2, E3 reçus).
+- `TEST_PLAN.md` : valeurs de référence vérifiées à la lecture. Les tests logiciels restent non exécutés.
+
+### Constats principaux
+
+- Les totaux des PDF concordent avec le cahier : 650, 160 et 100 pièces ; 1 803,20 € et 675,00 €.
+- KM CONCEPT est une commande d'achat de STID vers son fournisseur, et non une commande client (R-01). Le cahier doit être corrigé ou confirmé.
+- Les commandes 34997 et 41712 ne figurent pas dans les Excel reçus.
+- Deux totaux Excel excluent des lignes (E2 : 60 pièces ; E2 « MISSING » : 172 pièces).
+
+### Non modifié
+
+- Aucun fichier original. Aucun code. Aucun commit.
+
 ## [0.0.1] — 2026-12-09 — Phase 0, partielle
 
 ### Ajouté
