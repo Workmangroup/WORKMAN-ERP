@@ -10,7 +10,7 @@ Date : 9 décembre 2026.
 |---|---|---|---|---|
 | T-REF-01 | CLINOTEST 34997 | 650 pièces. 3 groupes de longueurs. PDF scanné allemand | Oui (scan, 6 pages) | **Valeurs vérifiées à la lecture** (650 = 310 + 190 + 150). Test logiciel **non exécuté** |
 | T-REF-02 | ÉCHOPPE 41712 | 160 pièces. 1 803,20 EUR HT. 8 tailles | Oui | **Valeurs vérifiées à la lecture** (160 ; 1 803,20 €). Test logiciel **non exécuté** |
-| T-REF-03 | KM CONCEPT A2600865 | 100 pièces. 675 EUR HT. Bi-tailles | Oui | **Valeurs vérifiées à la lecture** (100 ; 675,00 €). Document d'**achat** : le test doit vérifier le sens du flux (R-01). Test logiciel **non exécuté** |
+| T-REF-03 | KM CONCEPT A2600865 | 100 pièces. 675 EUR HT. Bi-tailles | Oui | **Valeurs vérifiées à la lecture** (100 ; 675,00 €). Commande de KM Concept à STID EXPORT (R-01 clos). Test logiciel **non exécuté** |
 
 Les tests de référence de ce tableau portent sur le contenu des PDF. L'extraction logicielle n'est pas testée.
 

@@ -21,7 +21,7 @@ Format : une entrée par livrable. Les versions suivent les phases du cahier.
 ### Constats principaux
 
 - Les totaux des PDF concordent avec le cahier : 650, 160 et 100 pièces ; 1 803,20 € et 675,00 €.
-- KM CONCEPT est une commande d'achat de STID vers son fournisseur, et non une commande client (R-01). Le cahier doit être corrigé ou confirmé.
+- KM CONCEPT est client : le document est une commande de KM Concept à STID EXPORT, conforme au cahier (R-01 clos). Une première lecture avait inversé le sens ; corrigée.
 - Les commandes 34997 et 41712 ne figurent pas dans les Excel reçus.
 - Deux totaux Excel excluent des lignes (E2 : 60 pièces ; E2 « MISSING » : 172 pièces).
 

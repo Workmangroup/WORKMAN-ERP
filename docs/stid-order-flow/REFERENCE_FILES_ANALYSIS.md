@@ -12,7 +12,7 @@ Méthode : PDF texte lus avec `pdftotext -layout` ; PDF scanné lu page par page
 |---|---|---|---|---|
 | P1 CLINOTEST 34997 (PDF scanné, 6 pages) | Ordre de fabrication du client CLINOTEST GmbH, adressé à STID | 650 (310 + 190 + 150) | Prix d'achat vide | 650 ✔ ; 3 longueurs ✔ ; scanné allemand ✔ |
 | P2 ÉCHOPPE 41712 (PDF texte, 1 page) | Commande émise par ÉCHOPPE (Bordeaux) à STID EXPORT, titrée « COMMANDE FOURNISSEUR » | 160 ✔ | 1 803,20 € ✔ | 160 ✔ ; 1 803,20 € ✔ ; 8 tailles ✔ |
-| P3 KM CONCEPT A2600865 (PDF texte, 1 page) | **Commande d'achat émise par STID EXPORT vers KM Concept SARL** | 100 ✔ | 675,00 € ✔ | 100 ✔ ; 675 € ✔ ; bi-tailles ✔. **Sens du flux contraire au cahier (voir §4)** |
+| P3 KM CONCEPT A2600865 (PDF texte, 1 page) | **Commande d'achat émise par KM Concept SARL vers STID EXPORT** | 100 ✔ | 675,00 € ✔ | 100 ✔ ; 675 € ✔ ; bi-tailles ✔. Sens du flux conforme (KM Concept client) |
 | E2 CLINOTESTONGOINIG ORDRES 2026 (xlsx, 3 feuilles) | Suivi des commandes CLINOTEST et historique export | Voir §3.2 | — | **Ne contient pas la commande 34997** |
 | E3 COMMANDE ECHOPPE 27-11-2026 (xlsx, 3 feuilles) | Feuille « PV DE COUPE » ÉCHOPPE, plus une feuille nominative | 1 936 pièces | — | **Ne contient pas la commande 41712** |
 
@@ -55,7 +55,10 @@ Source : 6 pages en image, pas de couche texte. Lecture visuelle.
 ### 2.3 P3 — KM CONCEPT A2600865 (texte + logo)
 
 - **Nature du document** : « COMMANDE D'ACHAT ». Le logo de KM Concept SARL (Kaysersberg) figure en image, mais **le nom n'est pas dans la couche texte** (une recherche de « KM CONCEPT » ne trouve rien). Lu dans l'image.
-- **Acheteur** : STID EXPORT, ZI Oued El Hammam, 4022 Hammam Sousse. **Fournisseur** : KM Concept SARL.
+- **Émetteur (acheteur)** : KM Concept SARL, logo en tête. Le texte « Nous vous passons commande de » confirme que c'est l'émetteur qui commande.
+- **Destinataire (fournisseur)** : STID EXPORT, ZI Oued El Hammam, 4022 Hammam Sousse, « A l'attention de IKRAM », production@stidexport.com.
+- **Sens du flux** : KM Concept → STID EXPORT, comme pour un client qui passe commande à STID. **Cohérent avec le cahier.**
+- *Erreur corrigée :* une première lecture inversait acheteur et fournisseur. Le texte « nous vous passons commande » donne le bon sens.
 - **Anomalie** : « Responsable : ROOT » et « Email : » vide. Le libellé « ROOT » ressemble à un compte technique, pas à une personne. **À confirmer.**
 - **Délai** : vide. **Champ NULL.**
 - **Lignes** : référence IP20101, « Blouse INTEGRAL PROTECT unisexe », coloris Marine / Navy blue, **quatre tailles de type bi-taille** : XS/S (20), M/L (45), XL/2XL (25), 3XL/4XL (10). Total : **100** ✔.
@@ -139,7 +142,7 @@ Trois feuilles : « MISSING » (A1:I13), « clinotest » (A1:M47) et « EXPORTER
 
 | Réf. | Document | Constat | Décision attendue |
 |---|---|---|---|
-| R-01 | P3 KM CONCEPT | **Réponse du propriétaire : KM CONCEPT est un client.** Le document reste cependant une **commande d'achat** émise par STID vers KM Concept. Les deux faits sont contradictoires tant qu'on ne sait pas ce que ce document représente. | Expliquer ce document : (a) bon d'achat émis par erreur, ou modèle réutilisé ; (b) commande de vêtements chez KM pour un client ; (c) autre. Confirmer le sens du flux pour P3 et le modèle à reconnaître. |
+| R-01 | P3 KM CONCEPT | **Clos.** KM CONCEPT est un client, et le document est une commande de KM Concept à STID EXPORT (intitulé « COMMANDE D'ACHAT » vu du côté client). Le cahier est cohérent. | Aucune. Le libellé « COMMANDE D'ACHAT » sur un document émis par un client reste à conserver tel quel. |
 | R-02 | P2 ÉCHOPPE | Titre « COMMANDE FOURNISSEUR » sur une commande reçue de ÉCHOPPE. | Confirmer le sens du flux et l'intitulé à conserver. |
 | R-03 | P2 vs E3 | La commande 41712 (P2) n'est pas dans le fichier E3 « COMMANDE ECHOPPE 27-11-2026 ». | Confirmer si E3 doit contenir 41712, ou si c'est un autre lot. |
 | R-04 | P1 vs E2 | La commande 34997 (P1) n'est pas dans E2. | Idem. |

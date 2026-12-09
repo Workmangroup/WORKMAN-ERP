@@ -21,7 +21,7 @@ Les fichiers originaux ne doivent pas être modifiés. Cette règle s'applique �
 |---|---|---|---|
 | P1 | CLINOTEST 34997 | 650 pièces, 3 groupes de longueurs, PDF scanné allemand | **Reçu et vérifié** : 650 (310 + 190 + 150), GG 60 / 61 / 62 |
 | P2 | ÉCHOPPE 41712 | 160 pièces, 1 803,20 EUR HT, 8 tailles | **Reçu et vérifié** : 160, 1 803,20 €, 8 colonnes de taille |
-| P3 | KM CONCEPT A2600865 | 100 pièces, 675 EUR HT, bi-tailles | **Reçu et vérifié** : 100, 675,00 €. **Commande d'achat, pas client** (R-01) |
+| P3 | KM CONCEPT A2600865 | 100 pièces, 675 EUR HT, bi-tailles | **Reçu et vérifié** : 100, 675,00 €. Commande de KM Concept à STID EXPORT (R-01 clos) |
 
 Les valeurs du cahier sont **vérifiées** sur les documents reçus. Les commandes des PDF ne figurent pas dans les Excel reçus (R-03, R-04).
 
