@@ -55,4 +55,21 @@ class User extends Authenticatable
             ->withPivot(['can_see_prices', 'can_see_margin', 'can_see_payroll', 'can_see_bank', 'can_export', 'can_approve'])
             ->withTimestamps();
     }
+
+    /** Droits par société. Tout autre nom est refusé (refus par défaut). */
+    public const COMPANY_RIGHTS = [
+        'can_see_prices', 'can_see_margin', 'can_see_payroll', 'can_see_bank', 'can_export', 'can_approve',
+    ];
+
+    public function hasCompanyRight(Company $company, string $right): bool
+    {
+        if (! in_array($right, self::COMPANY_RIGHTS, true)) {
+            return false;
+        }
+
+        return $this->companies()
+            ->whereKey($company->id)
+            ->wherePivot($right, true)
+            ->exists();
+    }
 }
