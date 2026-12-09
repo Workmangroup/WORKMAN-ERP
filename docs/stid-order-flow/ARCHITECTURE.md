@@ -46,6 +46,39 @@ Boîte d'entrée (e-mail IMAP ou dépôt manuel)
 - Chaque étape est **idempotente**. Une relance ne crée pas de doublon (clés d'idempotence dans `DATA_MODEL.md`).
 - Chaque étape est **persistée** : une panne reprend à l'état enregistré.
 
+## 4a. Analyse OVH mutualisé — 9 décembre 2026 (demande du propriétaire)
+
+Objectif : faire tourner la plateforme sur l'hébergement web mutualisé OVH. Conséquence directe : la pile décidée en D1 (option A) doit être reconsidérée par composant.
+
+**Statut des sources.** Les pages `docs.ovhcloud.com` n'ont pas pu être ouvertes depuis cette session (échec de résolution DNS). Seuls des extraits de moteur de recherche sont disponibles. Tout ce qui suit est donc **à confirmer** sur la documentation complète ou sur l'offre achetée.
+
+| Composant | Exigence du dépôt | Ce que l'hébergement mutualisé permet (selon extraits) | Verdict |
+|---|---|---|---|
+| API Laravel 12 | PHP ≥ 8.2 (`api/composer.json`) | Plusieurs versions de PHP sélectionnables. Liste exacte non lue | **À confirmer** : une version ≥ 8.2 doit être disponible |
+| Frontend Next.js 15 | Serveur Node.js pour le rendu serveur (server actions) | Pas de Node.js en production sur mutualisé (cahier §10 l'interdit aussi) | **Incompatible** en l'état. Option : export statique (SPA) servi par OVH, avec toute la logique côté API |
+| PostgreSQL + RLS (Supabase) | Base hébergée, auth Supabase | Pas de PostgreSQL inclus dans l'hébergement mutualisé. Un service de base OVH séparé existe (« Web Cloud Databases », lié aux hébergements web) : **types et versions non confirmés** | **Incompatible** avec l'hébergement seul. Option : base externe |
+| Authentification Supabase | Jetons émis par Supabase | Dépend du fournisseur Supabase, pas de l'hébergement | **Hors OVH** dans tous les scénarios sauf réécriture |
+| Tâches planifiées | CRON persistant | Tâches CRON disponibles. Limite : une tâche dépassant 3 600 s est interrompue (extrait) | **Compatible** sous réserve de lots courts |
+| Mémoire, temps d'exécution | — | 128 Mo sans PHP-FPM, 512 Mo avec ; 120 s / 165 s (extrait) | **Contraignant** pour l'OCR et l'IA : à déporter |
+| php.ini | Réglages d'upload, mémoire | Non modifiable (extrait) | **Contraignant** : limites d'envoi à vérifier |
+| MySQL | Cahier §10 | Version non modifiable pour la base incluse (extrait) | **Possible** seulement si la base est MySQL (option B) |
+
+**Trois scénarios possibles, à trancher par le propriétaire :**
+
+- **S1 — Hybride (recommandé sous contrainte OVH).** API Laravel sur OVH mutualisé ; frontend Next.js exporté en statique et servi par OVH ; base PostgreSQL et auth Supabase conservées hors OVH (Supabase hébergé ou VPS). Garde la RLS et les 31 migrations testées. Exige une connexion sortante depuis OVH vers la base et Supabase : **à vérifier** (extrait non confirmé).
+- **S2 — Tout sur OVH avec base OVH.** Laravel + statique sur mutualisé ; PostgreSQL via « Web Cloud Databases » si la version et l'accès sont confirmés. Auth : Supabase reste externe, ou réécriture de l'authentification en Laravel. Les politiques RLS et fonctions `private.*` doivent alors être portées ou remplacées côté API : **travail majeur**.
+- **S3 — Pile du cahier sur OVH (Laravel + Vue.js + MySQL).** Conforme au cahier. Réécriture des règles de sécurité SQL (RLS, `private.has_perm`) et des 31 migrations : **perte de l'existant testé**, contraire à ADR-001 et au principe « ne pas réécrire ».
+
+**Recommandation : S1.** Elle ne réécrit rien, respecte ADR-001 et garde l'isolation en base. Elle dépend de deux vérifications OVH : la version de PHP et la connexion sortante vers la base.
+
+**Vérifications à obtenir pour trancher :**
+
+1. Accès à `docs.ovhcloud.com` depuis la session, ou copie de la page « Spécificités techniques » et de la page « Versions disponibles des langages » de l'offre achetée.
+2. Liste des versions PHP, et lequel est utilisé par défaut.
+3. Autorisation de connexions sortantes (port PostgreSQL 5432 et HTTPS) depuis l'hébergement.
+4. Types de base proposés sur l'offre (MySQL seul, ou aussi PostgreSQL via Web Cloud Databases) et leur version.
+5. Limites d'envoi de fichier et espace disque de l'offre.
+
 ## 4. Hébergement OVH — vérification partielle
 
 Recherche effectuée le 9 décembre 2026. Les constats ci-dessous viennent d'**extraits** de documentation, pas d'une lecture complète. Ils doivent être confirmés sur l'offre réellement achetée.
