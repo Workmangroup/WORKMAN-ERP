@@ -16,9 +16,14 @@
 | **B — Application séparée Laravel + Vue + MySQL** | Conforme au cahier mot pour mot | Hébergement mutualisé OVH natif (MySQL) | Second annuaire, second moteur de droits, double saisie des clients et articles. Contraire au but du projet. ADR-001 à réviser |
 | **C — Hybride** | ERP unique (option A), et moteur d'extraction derrière une interface | Choix du moteur OCR et IA indépendant. Isole les données envoyées aux fournisseurs | Un service supplémentaire à héberger |
 
-**Recommandation : A**, avec le moteur d'extraction derrière une interface interchangeable (une partie de C). La justification doit être écrite, comme l'exige déjà la matrice (`ARC-B`).
+**Décision D1 : option A retenue par le propriétaire (9 décembre 2026).** Le moteur d'extraction reste derrière une interface interchangeable (une partie de C). La justification écrite exigée par la matrice (`ARC-B`) reste à rédiger.
 
-**Sans décision D1, la phase 1 ne peut pas démarrer.**
+**Conséquences à traiter avant la phase 1 :**
+
+- PostgreSQL n'est pas disponible sur l'hébergement mutualisé OVH (§4) : choisir l'hébergement de la base (`OPEN-09`).
+- Vue.js n'est pas utilisé : l'écran de validation est écrit en React/Next.js. Écart avec le cahier §10 à acter par écrit.
+- MySQL n'est pas utilisé : écart avec le cahier §10 à acter par écrit.
+- ADR-001 reste la référence. Une note d'ajout pour STID ORDER FLOW AI est à rédiger.
 
 ## 3. Architecture logique (option A)
 
