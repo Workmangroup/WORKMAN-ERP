@@ -61,7 +61,7 @@ Objectif : faire tourner la plateforme sur l'hébergement web mutualisé OVH. Co
 | Tâches planifiées | CRON persistant | Tâches CRON disponibles. Limite : une tâche dépassant 3 600 s est interrompue (extrait) | **Compatible** sous réserve de lots courts |
 | Mémoire, temps d'exécution | — | 128 Mo sans PHP-FPM, 512 Mo avec ; 120 s / 165 s (extrait) | **Contraignant** pour l'OCR et l'IA : à déporter |
 | php.ini | Réglages d'upload, mémoire | Non modifiable (extrait) | **Contraignant** : limites d'envoi à vérifier |
-| MySQL | Cahier §10 | Version non modifiable pour la base incluse (extrait) | **Possible** seulement si la base est MySQL (option B) |
+| MySQL | Cahier §10 | **Base incluse à l'offre : MySQL (confirmé par le propriétaire, 9 décembre 2026).** Version non modifiable (extrait) | **Possible**, mais PostgreSQL/Supabase ne tourne pas sur cette base : la RLS, les fonctions `private.*` et l'auth Supabase ne sont pas portables sans réécriture (voir S3) |
 
 **Trois scénarios possibles, à trancher par le propriétaire :**
 
