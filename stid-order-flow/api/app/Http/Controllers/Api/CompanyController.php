@@ -28,4 +28,16 @@ class CompanyController extends Controller
             'data' => $company->sites()->orderBy('code')->get(['id', 'code', 'name']),
         ]);
     }
+
+    // Sites de la société active (en-tête X-Company-Id), sans identifiant dans l'URL.
+    public function activeSites(Request $request): JsonResponse
+    {
+        /** @var Company $company */
+        $company = $request->attributes->get('active_company');
+
+        return response()->json([
+            'company' => ['id' => $company->id, 'code' => $company->code],
+            'data' => $company->sites()->orderBy('code')->get(['id', 'code', 'name']),
+        ]);
+    }
 }

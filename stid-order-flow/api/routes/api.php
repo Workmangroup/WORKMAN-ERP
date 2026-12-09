@@ -18,4 +18,8 @@ Route::middleware('auth:sanctum')->group(function () {
 
     Route::get('/companies', [CompanyController::class, 'index']);
     Route::get('/companies/{company}/sites', [CompanyController::class, 'sites']);
+
+    Route::middleware('active.company')->group(function () {
+        Route::get('/active-company/sites', [CompanyController::class, 'activeSites']);
+    });
 });
