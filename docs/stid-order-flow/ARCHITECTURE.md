@@ -16,7 +16,7 @@
 | **B — Application séparée Laravel + Vue + MySQL** | Conforme au cahier mot pour mot | Hébergement mutualisé OVH natif (MySQL) | Second annuaire, second moteur de droits, double saisie des clients et articles. Contraire au but du projet. ADR-001 à réviser |
 | **C — Hybride** | ERP unique (option A), et moteur d'extraction derrière une interface | Choix du moteur OCR et IA indépendant. Isole les données envoyées aux fournisseurs | Un service supplémentaire à héberger |
 
-**Décision D1 — révisée (9 décembre 2026).** Le propriétaire a d'abord retenu l'option A, puis, après la confirmation que l'offre OVH inclut MySQL uniquement, il a choisi **S3 dans sa lecture (a) : STID ORDER FLOW AI en application séparée, Laravel 12 + Vue.js + MySQL, hébergée sur OVH mutualisé.** L'ERP WORKMAN 360 existant (Next.js, Supabase, PostgreSQL, RLS, ADR-001) n'est pas modifié.
+**Décision D1 — révisée (9 décembre 2026).** Le propriétaire a d'abord retenu l'option A, puis, après la confirmation que l'offre OVH inclut MySQL uniquement, il a choisi **S3 dans sa lecture (a) : STID ORDER FLOW AI en application séparée, hébergée sur OVH mutualisé. Backend Laravel 12 et MySQL, PHP 8.4. Frontend Next.js + React + Tailwind, comme WorkVoice : Vue.js du cahier est abandonné.** L'ERP WORKMAN 360 existant (Next.js, Supabase, PostgreSQL, RLS, ADR-001) n'est pas modifié. Détail : `ADR-STID-001-architecture.md`.
 
 **Conséquences à acter par écrit avant la phase 1 :**
 
@@ -33,8 +33,8 @@ Le moteur d'extraction reste derrière une interface interchangeable.
 **Conséquences à traiter avant la phase 1 :**
 
 - PostgreSQL n'est pas disponible sur l'hébergement mutualisé OVH (§4) : choisir l'hébergement de la base (`OPEN-09`).
-- Vue.js n'est pas utilisé : l'écran de validation est écrit en React/Next.js. Écart avec le cahier §10 à acter par écrit.
-- MySQL n'est pas utilisé : écart avec le cahier §10 à acter par écrit.
+- Vue.js n'est pas utilisé : le frontend est Next.js + React + Tailwind (décision S3). Écart avec le cahier §10 à acter dans l'ADR.
+- MySQL est utilisé pour l'application STID (option S3). Ce point ne s'applique qu'à l'option A, abandonnée.
 - ADR-001 reste la référence. Une note d'ajout pour STID ORDER FLOW AI est à rédiger.
 
 ## 3. Architecture logique (option A)
@@ -79,7 +79,7 @@ Objectif : faire tourner la plateforme sur l'hébergement web mutualisé OVH. Co
 
 - **S1 — Hybride (recommandé sous contrainte OVH).** API Laravel sur OVH mutualisé ; frontend Next.js exporté en statique et servi par OVH ; base PostgreSQL et auth Supabase conservées hors OVH (Supabase hébergé ou VPS). Garde la RLS et les 31 migrations testées. Exige une connexion sortante depuis OVH vers la base et Supabase : **à vérifier** (extrait non confirmé).
 - **S2 — Tout sur OVH avec base OVH.** Laravel + statique sur mutualisé ; PostgreSQL via « Web Cloud Databases » si la version et l'accès sont confirmés. Auth : Supabase reste externe, ou réécriture de l'authentification en Laravel. Les politiques RLS et fonctions `private.*` doivent alors être portées ou remplacées côté API : **travail majeur**.
-- **S3 — Pile du cahier sur OVH (Laravel + Vue.js + MySQL).** Conforme au cahier. Réécriture des règles de sécurité SQL (RLS, `private.has_perm`) et des 31 migrations : **perte de l'existant testé**, contraire à ADR-001 et au principe « ne pas réécrire ».
+- **S3 — Pile retenue sur OVH (Laravel 12 + MySQL en backend, Next.js + React + Tailwind en frontend).** Vue.js du cahier abandonné. Conforme au cahier. Réécriture des règles de sécurité SQL (RLS, `private.has_perm`) et des 31 migrations : **perte de l'existant testé**, contraire à ADR-001 et au principe « ne pas réécrire ».
 
 **Recommandation : S1.** Elle ne réécrit rien, respecte ADR-001 et garde l'isolation en base. Elle dépend de deux vérifications OVH : la version de PHP et la connexion sortante vers la base.
 
@@ -124,7 +124,7 @@ Recherche effectuée le 9 décembre 2026. Les constats ci-dessous viennent d'**e
 | Composant | Choix | Statut |
 |---|---|---|
 | Backend API | Laravel 12 | Déjà présent. Conforme au cahier |
-| Frontend | Next.js 15 (existant) ou Vue.js (cahier) | **D1** |
+| Frontend | Next.js 15 (existant) ou Next.js + React + Tailwind pour STID (Vue.js du cahier abandonné) | **D1** |
 | Base de données | PostgreSQL via Supabase (existant) ou MySQL (cahier) | **D1**. Conserver la RLS si PostgreSQL |
 | Excel | PhpSpreadsheet (cahier) | Compatible avec Laravel. **Test de fidélité obligatoire** (formules, mises en page, validations). Les macros `.xlsm` et certains objets (segments, graphiques, tableaux croisés) peuvent ne pas être préservés. À vérifier sur copies |
 | Extraction PDF texte | Parseur à choisir | Non choisi. À tester sur les PDF de référence (non reçus) |
