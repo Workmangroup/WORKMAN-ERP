@@ -139,7 +139,7 @@ Trois feuilles : « MISSING » (A1:I13), « clinotest » (A1:M47) et « EXPORTER
 
 | Réf. | Document | Constat | Décision attendue |
 |---|---|---|---|
-| R-01 | P3 KM CONCEPT | Le document est une **commande d'achat** de STID à KM Concept, pas une commande client. Le cahier le présente comme client export. | Confirmer le rôle de KM Concept : client, fournisseur, ou les deux ? Le flux est-il achat ou vente ? |
+| R-01 | P3 KM CONCEPT | **Réponse du propriétaire : KM CONCEPT est un client.** Le document reste cependant une **commande d'achat** émise par STID vers KM Concept. Les deux faits sont contradictoires tant qu'on ne sait pas ce que ce document représente. | Expliquer ce document : (a) bon d'achat émis par erreur, ou modèle réutilisé ; (b) commande de vêtements chez KM pour un client ; (c) autre. Confirmer le sens du flux pour P3 et le modèle à reconnaître. |
 | R-02 | P2 ÉCHOPPE | Titre « COMMANDE FOURNISSEUR » sur une commande reçue de ÉCHOPPE. | Confirmer le sens du flux et l'intitulé à conserver. |
 | R-03 | P2 vs E3 | La commande 41712 (P2) n'est pas dans le fichier E3 « COMMANDE ECHOPPE 27-11-2026 ». | Confirmer si E3 doit contenir 41712, ou si c'est un autre lot. |
 | R-04 | P1 vs E2 | La commande 34997 (P1) n'est pas dans E2. | Idem. |
