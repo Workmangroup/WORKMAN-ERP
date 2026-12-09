@@ -144,8 +144,8 @@ Trois feuilles : « MISSING » (A1:I13), « clinotest » (A1:M47) et « EXPORTER
 |---|---|---|---|
 | R-01 | P3 KM CONCEPT | **Clos.** KM CONCEPT est un client, et le document est une commande de KM Concept à STID EXPORT (intitulé « COMMANDE D'ACHAT » vu du côté client). Le cahier est cohérent. | Aucune. Le libellé « COMMANDE D'ACHAT » sur un document émis par un client reste à conserver tel quel. |
 | R-02 | P2 ÉCHOPPE | Titre « COMMANDE FOURNISSEUR » sur une commande reçue de ÉCHOPPE. | Confirmer le sens du flux et l'intitulé à conserver. |
-| R-03 | P2 vs E3 | La commande 41712 (P2) n'est pas dans le fichier E3 « COMMANDE ECHOPPE 27-11-2026 ». | Confirmer si E3 doit contenir 41712, ou si c'est un autre lot. |
-| R-04 | P1 vs E2 | La commande 34997 (P1) n'est pas dans E2. | Idem. |
+| R-03 | P2 vs E3 | **Réponse du propriétaire : la commande 41712 n'est pas encore saisie** dans l'Excel. Elle n'est donc pas dans E3 à ce stade. | Saisie à faire avant toute correspondance cellule par cellule. Le PDF 41712 sert de référence de saisie. |
+| R-04 | P1 vs E2 | **Réponse du propriétaire : la commande 34997 n'est pas encore saisie** dans E2. | Idem. Le PDF 34997 sert de référence de saisie. |
 | R-05 | E2 « clinotest » | Total H38 exclut les lignes 35 à 37 (écart 60). | Confirmer la plage correcte. Ne pas corriger sans accord. |
 | R-06 | E2 « MISSING » | Total H13 exclut les lignes 2 et 3 (écart 172). | Idem. |
 | R-07 | E3 « PV DE COUPE » | Libellés de taille T10:Z10 saisis en dur, non liés au sélecteur S11. | Confirmer si la grille doit suivre S11. Risque d'étiquette fausse. |
